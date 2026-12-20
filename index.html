@@ -1,1 +1,85 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Uzrel Messenger - Cloud Synchronized Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-thumb { background: rgba(138, 150, 160, 0.2); border-radius: 10px; }
+
+        [data-theme="dark"] {
+            --bg-main: #0e1621; --bg-sidebar: #17212b; --bg-chat: #0e1621;
+            --panel-glass: rgba(23, 33, 43, 0.95); --border-color: rgba(255, 255, 255, 0.06);
+            --text-main: #f0f4f8; --text-muted: #7d8b99; --accent: #4ea4f4;
+            --message-me: #2b5278; --message-other: #182533; --pattern: rgba(255, 255, 255, 0.035);
+        }
+        [data-theme="light"] {
+            --bg-main: #f1f5f9; --bg-sidebar: #ffffff; --bg-chat: #e9edf1;
+            --panel-glass: rgba(255, 255, 255, 0.95); --border-color: rgba(0, 0, 0, 0.06);
+            --text-main: #0f172a; --text-muted: #64748b; --accent: #2563eb;
+            --message-me: #2563eb; --message-other: #ffffff; --pattern: rgba(0, 0, 0, 0.035);
+        }
+        [data-theme="cyberpunk"] {
+            --bg-main: #05050a; --bg-sidebar: #0f0c1b; --bg-chat: #030307;
+            --panel-glass: rgba(15, 12, 27, 0.95); --border-color: rgba(168, 85, 247, 0.2);
+            --text-main: #f3e8ff; --text-muted: #a855f7; --accent: #ec4899;
+            --message-me: #8b3d8f; --message-other: #18122c; --pattern: rgba(236, 72, 153, 0.05);
+        }
+        [data-theme="emerald"] {
+            --bg-main: #022c22; --bg-sidebar: #064e3b; --bg-chat: #022c22;
+            --panel-glass: rgba(6, 78, 59, 0.9); --border-color: rgba(52, 211, 153, 0.2);
+            --text-main: #ecfdf5; --text-muted: #6ee7b7; --accent: #10b981;
+            --message-me: #047857; --message-other: #064e3b; --pattern: rgba(16, 185, 129, 0.05);
+        }
+
+        body { background-color: var(--bg-main); color: var(--text-main); }
+        .uzrel-sidebar { background-color: var(--bg-sidebar); border-right: 1px solid var(--border-color); }
+        .uzrel-chat-bg {
+            background-color: var(--bg-chat);
+            background-image: radial-gradient(var(--pattern) 1.3px, transparent 1.3px);
+            background-size: 24px 24px;
+        }
+        .uzrel-panel { background-color: var(--panel-glass); backdrop-filter: blur(20px); }
+
+        @media (max-width: 768px) {
+            .mobile-hidden { display: none !important; }
+            .mobile-full { width: 100% !important; flex: 1 !important; }
+            .mobile-show { display: flex !important; }
+        }
+    </style>
+</head>
+<body class="w-screen h-screen overflow-hidden flex" data-theme="dark">
+
+    <!-- AUTH SCREEN -->
+    <div id="authScreen" class="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-2xl">
+        <div class="uzrel-panel p-6 sm:p-8 rounded-[2rem] max-w-sm sm:max-w-md w-full border border-white/10 shadow-2xl space-y-5">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-tr from-blue-600 via-indigo-600 to-pink-500 rounded-2xl mx-auto flex items-center justify-center text-white text-2xl sm:text-3xl shadow-lg">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 to-pink-400 bg-clip-text text-transparent">Uzrel Cloud</h2>
+                <p class="text-xs text-[var(--text-muted)]">Real vaqt rejimidagi yagona tarmoq</p>
+            </div>
+
+            <div class="flex bg-black/40 p-1 rounded-xl border border-white/10">
+                <button id="tabLoginBtn" onclick="switchAuthMode('login')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-blue-600 text-white transition">Kirish</button>
+                <button id="tabRegisterBtn" onclick="switchAuthMode('register')" class="flex-1 py-2 text-xs font-bold rounded-lg text-[var(--text-muted)] transition">Ro'yxatdan o'tish</button>
+            </div>
+
+            <div class="space-y-3.5">
+                <div id="errorMsg" class="text-rose-400 text-xs text-center hidden font-semibold bg-rose-500/10 p-2.5 rounded-xl border border-rose-500/20"></div>
+                <div>
+                    <label class="text-[10px] text-[var(--text-muted)] font-bold mb-1 block uppercase">Foydalanuvchi Ismi (Username)</label>
+                    <input type="text" id="usernameInput" placeholder="Masalan: kamron" class="w-full bg-black/40 border border-white/10 focus:border-blue-500 rounded-xl px-4 py-3 text-xs text-white focus:outline-none">
+                </div>
+                <!-- rest of the file would be here, but truncated for this example -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>
